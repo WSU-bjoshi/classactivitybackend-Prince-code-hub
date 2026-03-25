@@ -1,0 +1,28 @@
+import express from 'express';
+import todoRoutes from "./routes/todo.routes.js"
+import logger from "./middleware/logger.js"
+import errorHandler from "./middleware/error.js"
+
+//initializing App
+const app = express();
+const PORT = 3000;
+
+//built in middleware
+app.use(express.json());
+
+//custom middleware
+app.use(logger);
+
+app.get('/', (req,res) => {
+    res.send("Are You having fun yet?")
+})
+
+app.use("/api/todos",todoRoutes);
+
+app.use((req,res) => {
+    res.status(404).json({error:"Not found", path: req.originalUrl})
+});
+
+app.use(errorHandler);
+
+app.listen(PORT,() => console.log(`https://localhost:${PORT}`))
